@@ -1,0 +1,13 @@
+import hashlib
+
+def sha256_hash(password):
+    result = hashlib.sha256(password.encode())
+    return result.hexdigest()
+
+password = input("Enter password: ")
+hashed_password = sha256_hash(password)
+print("SHA-256 Hash:", hashed_password)
+
+output
+Enter password: helloo
+SHA-256 Hash: e0cb05d98fc5f38266f3ea8376d84c61a8c16050240e439e7ae96f12e2cb30a4
