@@ -1,0 +1,32 @@
+from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+    Ed25519PrivateKey
+)
+from cryptography.hazmat.primitives import serialization
+
+private_key = Ed25519PrivateKey.generate()
+public_key = private_key.public_key()
+
+document = input("Enter document content: ")
+signature = private_key.sign(document.encode())
+
+with open("document.txt", "w") as file:
+    file.write(document)
+
+with open("signature.bin", "wb") as file:
+    file.write(signature)
+
+public_bytes = public_key.public_bytes(
+    encoding=serialization.Encoding.PEM,
+    format=serialization.PublicFormat.SubjectPublicKeyInfo
+)
+
+with open("public_key.pem", "wb") as file:
+    file.write(public_bytes)
+
+print("Document signed successfully!")
+
+try:
+    public_key.verify(signature, document.encode())
+    print("Digital Signature Verified Successfully!")
+except Exception:
+    print("Signature Verification Failed!")
